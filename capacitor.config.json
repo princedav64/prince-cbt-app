@@ -1,0 +1,9 @@
+{
+  "appId": "com.drprince.princecbt",
+  "appName": "Prince CBT",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f0f0f",
+    "allowMixedContent": true
+  }
+}

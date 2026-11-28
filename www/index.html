@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f0f" id="metaThemeColor" />
+  <meta name="description" content="Prince CBT — Official NEET CBT & PDF-to-Test Engine by Dr. Prince Kumar." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Prince CBT" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Prince CBT — Official NEET CBT &amp; PDF-to-Test Engine</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f4f6f8;
+      --surface-hover: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --blue: #0ea5e9;
+      --blue-soft: rgba(14, 165, 233, 0.14);
+      --tg: #229ED9;
+      --tg-soft: rgba(34, 158, 217, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --cta-bg: #0f172a;
+      --cta-text: #ffffff;
+      --header-h: 58px;
+      --sidebar-w: 224px;
+      --bottom-h: 62px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --surface: #181818;
+      --surface-2: #222222;
+      --surface-hover: #2a2a2a;
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --border: #2b2b2b;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --blue-soft: rgba(14, 165, 233, 0.18);
+      --tg-soft: rgba(34, 158, 217, 0.18);
+      --cta-bg: #ffffff;
+      --cta-text: #0f0f0f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100%;
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    a { color: var(--emerald); text-decoration: none; }
+
+    /* Top Header */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px; padding: 0 14px;
+      z-index: 60;
+    }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: transparent; color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--surface-hover); }
+
+    .brand {
+      display: flex; align-items: center; gap: 9px; cursor: pointer; white-space: nowrap;
+      user-select: none;
+    }
+    .brand-play {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--emerald);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35); flex-shrink: 0;
+    }
+    .brand-text { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-sup { font-size: 0.65rem; font-weight: 800; color: var(--emerald); vertical-align: super; margin-left: 2px; }
+
+    .search-box {
+      flex: 1; max-width: 500px; margin: 0 auto; display: flex; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+      overflow: hidden; height: 38px;
+    }
+    .search-box:focus-within { border-color: var(--emerald); }
+    .search-box input {
+      flex: 1; border: none; background: transparent; padding: 0 16px; font-size: 0.88rem; outline: none;
+    }
+    .search-box button {
+      height: 100%; padding: 0 14px; border: none; border-left: 1px solid var(--border);
+      background: var(--surface-hover); color: var(--muted); cursor: pointer; display: inline-flex; align-items: center;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .pill-social {
+      width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform 0.12s;
+    }
+    .pill-social:hover { transform: scale(1.06); }
+    .pill-wa { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-tg { background: var(--tg-soft); color: var(--tg); }
+
+    .top-avatar {
+      width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+      border: 2px solid var(--emerald); cursor: pointer; flex-shrink: 0;
+    }
+    .top-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Shell */
+    .shell { display: flex; padding-top: var(--header-h); min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w); position: fixed; top: var(--header-h); bottom: 0; left: 0;
+      background: var(--bg); border-right: 1px solid var(--border);
+      padding: 12px 10px; display: flex; flex-direction: column; gap: 4px;
+      overflow-y: auto; z-index: 40; transition: width 0.18s ease;
+    }
+    .sidebar.collapsed { width: 70px; }
+    .sidebar.collapsed .nav-txt,
+    .sidebar.collapsed .nav-badge,
+    .sidebar.collapsed .sidebar-foot { display: none; }
+
+    .nav-btn {
+      display: flex; align-items: center; gap: 13px; width: 100%;
+      padding: 10px 12px; border-radius: 11px; border: none; background: transparent;
+      font-size: 0.88rem; font-weight: 600; color: var(--text); cursor: pointer; text-align: left;
+    }
+    .nav-btn:hover { background: var(--surface-hover); }
+    .nav-btn.active { background: var(--surface-2); font-weight: 700; }
+    .nav-btn.theater-link { color: var(--emerald); }
+    .nav-btn svg { flex-shrink: 0; color: var(--muted); }
+    .nav-btn.active svg { color: var(--text); }
+    .nav-btn.theater-link svg { color: var(--emerald); }
+
+    .nav-badge {
+      margin-left: auto; font-size: 0.67rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+    }
+    .badge-buy { background: var(--blue-soft); color: var(--blue); }
+    .badge-cnt { background: var(--emerald-soft); color: var(--emerald); border-radius: 999px; }
+
+    .sidebar-foot {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .wa-foot-pill {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px;
+      background: var(--emerald-soft); color: var(--emerald); font-size: 0.8rem; font-weight: 700;
+    }
+    .tg-foot-pill {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px;
+      background: var(--tg-soft); color: var(--tg); font-size: 0.8rem; font-weight: 700;
+    }
+    .foot-note { font-size: 0.72rem; color: var(--muted); padding: 0 4px; line-height: 1.4; }
+
+    .main {
+      flex: 1; margin-left: var(--sidebar-w); padding: 18px 24px 40px;
+      max-width: 1320px; width: 100%; transition: margin-left 0.18s ease;
+    }
+    .sidebar.collapsed ~ .main { margin-left: 70px; }
+
+    .view { display: none; animation: fadeIn 0.15s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner Card (Exact YouTube Channel Look) */
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; margin-bottom: 24px;
+    }
+    .dna-banner {
+      height: 158px; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 20% 50%, #064e3b 0%, #022c22 40%, #030712 100%);
+    }
+    .dna-banner svg { width: 100%; height: 100%; display: block; }
+    .live-pill {
+      position: absolute; top: 14px; right: 16px;
+      background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+      padding: 5px 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+
+    .channel-bar {
+      padding: 16px 22px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 16px;
+    }
+    .channel-id { display: flex; align-items: center; gap: 16px; }
+    .channel-avatar {
+      width: 82px; height: 82px; border-radius: 50%; overflow: hidden;
+      border: 4px solid var(--surface); margin-top: -42px; position: relative; z-index: 2;
+      background: var(--surface-2); box-shadow: 0 6px 18px rgba(0,0,0,0.35); flex-shrink: 0;
+    }
+    .channel-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ch-name { font-size: 1.32rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .verified {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--emerald); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ch-sub { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .ch-meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .ch-meta span { color: var(--emerald); font-weight: 600; }
+
+    .ch-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.14s; white-space: nowrap;
+    }
+    .btn-cta { background: var(--cta-bg); color: var(--cta-text); }
+    .btn-cta:hover { opacity: 0.9; }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover { background: var(--emerald-dark); }
+    .btn-buy { background: var(--blue-soft); color: var(--blue); border-color: rgba(14, 165, 233, 0.3); }
+    .btn-buy:hover { background: var(--blue); color: #fff; }
+    .btn-wa { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16, 185, 129, 0.28); }
+    .btn-wa:hover { background: var(--emerald); color: #fff; }
+    .btn-tg { background: var(--tg-soft); color: var(--tg); border-color: rgba(34, 158, 217, 0.28); }
+    .btn-tg:hover { background: var(--tg); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 14px;
+    }
+    .sec-left { display: flex; align-items: center; gap: 10px; }
+    .sec-left h2 { font-size: 1.08rem; font-weight: 800; }
+    .count-pill {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+
+    /* YouTube-style Recommended Test Grid */
+    .yt-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 18px;
+    }
+    .yt-card { cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
+    .yt-thumb {
+      aspect-ratio: 16 / 9; border-radius: 14px; padding: 14px; position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; transition: transform 0.16s ease;
+    }
+    .yt-card:hover .yt-thumb { transform: translateY(-2px); }
+    .th-green { background: linear-gradient(135deg, #059669 0%, #064e3b 100%); }
+    .th-teal { background: linear-gradient(135deg, #0d9488 0%, #134e4a 100%); }
+    .th-blue { background: linear-gradient(135deg, #1d4ed8 0%, #1e1b4b 100%); }
+    .th-orange { background: linear-gradient(135deg, #ea580c 0%, #7c2d12 100%); }
+    .th-purple { background: linear-gradient(135deg, #7c3aed 0%, #3b0764 100%); }
+
+    .th-icon {
+      width: 46px; height: 46px; border-radius: 13px; background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 10px;
+    }
+    .th-label {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; color: #fff;
+      background: rgba(0,0,0,0.32); padding: 4px 10px; border-radius: 6px;
+    }
+    .th-dur {
+      position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,0.72); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    }
+    .th-live {
+      position: absolute; left: 10px; top: 10px; background: #dc2626; color: #fff;
+      font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+    }
+    .th-buy-cta {
+      position: absolute; left: 10px; bottom: 10px; background: var(--emerald); color: #052e16;
+      font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 8px;
+    }
+
+    .yt-meta { display: flex; gap: 10px; align-items: flex-start; }
+    .mini-av {
+      width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      border: 1.5px solid var(--border);
+    }
+    .mini-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-title { font-weight: 700; font-size: 0.92rem; line-height: 1.32; }
+    .yt-sub { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+    /* Chips & Panels */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--muted);
+    }
+    .chip.active { background: var(--cta-bg); color: var(--cta-text); border-color: var(--cta-bg); }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 14px; padding: 26px 18px;
+      text-align: center; background: var(--surface-2); cursor: pointer; display: block;
+    }
+    .dropzone:hover { border-color: var(--emerald); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 0.9rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--emerald); }
+
+    /* Modules & History */
+    .row-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-row {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .item-left { display: flex; align-items: center; gap: 12px; }
+    .mod-cb { width: 19px; height: 19px; accent-color: var(--emerald); cursor: pointer; }
+
+    /* Marks Calculator */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+    .stat-val { font-size: 1.48rem; font-weight: 800; color: var(--emerald); }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .calc-table { width: 100%; border-collapse: collapse; }
+    .calc-table th, .calc-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.88rem; }
+    .calc-table input[type="number"] {
+      width: 72px; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); text-align: center; font-weight: 700;
+    }
+
+    /* Theater CBT */
+    .cbt-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; margin-bottom: 14px;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1rem;
+      padding: 6px 14px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald);
+    }
+    .timer-pill.warn { background: var(--danger-soft); color: var(--danger); }
+
+    .cbt-grid { display: grid; grid-template-columns: 1fr 295px; gap: 16px; align-items: start; }
+    .q-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .q-head {
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted);
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .q-txt { font-size: 1.02rem; font-weight: 600; margin-bottom: 18px; white-space: pre-line; }
+    .opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .opt {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg); cursor: pointer; font-size: 0.94rem;
+    }
+    .opt:hover { border-color: var(--emerald); }
+    .opt.sel { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 700; }
+    .opt-k {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
+    }
+    .opt.sel .opt-k { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .pal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .pal-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.74rem; color: var(--muted); margin-bottom: 12px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; max-height: 300px; overflow-y: auto; }
+    .pal-btn {
+      height: 35px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .pal-btn.cur { outline: 2px solid var(--emerald); outline-offset: 1px; }
+    .pal-btn.na { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .pal-btn.ans { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .pal-btn.rev { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .pal-btn.ans-rev { background: var(--purple); color: #fff; border: 2px solid var(--emerald); }
+
+    /* Mobile Top Horizontal Nav (below header) */
+    .mobile-top-nav {
+      display: none; position: fixed; top: var(--header-h); left: 0; right: 0;
+      height: 50px; background: var(--bg); border-bottom: 1px solid var(--border);
+      z-index: 55; overflow-x: auto; white-space: nowrap; padding: 0 10px;
+      align-items: center; gap: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .mobile-top-nav::-webkit-scrollbar { display: none; }
+    .mnav {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      flex-shrink: 0; text-decoration: none;
+    }
+    .mnav.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--emerald); color: #052e16; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 800; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .mobile-top-nav { display: flex; }
+      .main { margin-left: 0 !important; padding: 64px 12px 28px; }
+      .cbt-grid { grid-template-columns: 1fr; }
+      #sidebarToggle { display: none; }
+      .dna-banner { height: 136px; }
+      .channel-avatar { width: 68px; height: 68px; margin-top: -34px; }
+    }
+
+    /* Quick Drills (Shorts) & NEET CBT Test Feed (Restored on Home) */
+    .shorts-strip {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px;
+      margin-bottom: 22px;
+    }
+    .short-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 132px;
+    }
+    .short-card:hover { transform: translateY(-2px); border-color: var(--emerald); }
+    .short-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; width: fit-content; margin-bottom: 10px;
+    }
+    .tag-phy { background: var(--blue-soft); color: var(--blue); }
+    .tag-chem { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+    .tag-bio { background: var(--emerald-soft); color: var(--emerald); }
+    .tag-full { background: var(--purple-soft); color: var(--purple); }
+    .short-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 6px; }
+    .short-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .feed-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px;
+    }
+    .feed-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .feed-thumb {
+      height: 114px; padding: 15px; color: #fff; display: flex; flex-direction: column;
+      justify-content: space-between;
+    }
+    .thumb-blue { background: linear-gradient(135deg, #1a73e8, #1e40af); }
+    .thumb-emerald { background: linear-gradient(135deg, #059669, #065f46); }
+    .thumb-purple { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+    .thumb-amber { background: linear-gradient(135deg, #d97706, #92400e); }
+    .thumb-badge {
+      align-self: flex-end; background: rgba(0, 0, 0, 0.38); padding: 3px 8px;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+    }
+    .feed-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .feed-title { font-weight: 700; font-size: 0.96rem; }
+    .feed-desc { font-size: 0.82rem; color: var(--muted); flex: 1; }
+    .feed-actions { display: flex; gap: 8px; margin-top: 6px; }
+
+
+    /* Hide APK download button inside installed Android App / Play Store TWA, show on Web */
+    @media (display-mode: standalone), (display-mode: fullscreen) {
+      .web-only-apk { display: none !important; }
+    .web-only-apk { display: none !important; }
+    }
+    .dl-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border-radius: 999px; background: var(--emerald); color: #052e16;
+      font-size: 0.8rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+      flex-shrink: 0; transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .dl-pill:hover { background: var(--emerald-dark); color: #ffffff; transform: translateY(-1px); }
+    @media (max-width: 540px) {
+      .dl-pill span { display: none; }
+      .dl-pill { padding: 8px; border-radius: 50%; width: 36px; height: 36px; justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .search-box { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <div class="brand" id="brandHome">
+      <span class="brand-play" style="overflow:hidden;padding:0;border:1.5px solid var(--emerald);">
+        <img src="icons/icon-192.png" alt="Prince CBT" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </span>
+      <span class="brand-text">Prince<span class="brand-sup">CBT</span></span>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="globalSearch" placeholder="Search NEET Mock Tests, Biology, Physics..." aria-label="Search" />
+      <button aria-label="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <a href="./Prince-CBT.apk" download="Prince-CBT.apk" class="dl-pill web-only-apk" title="Download Prince CBT Android App" aria-label="Download Prince CBT App"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download App</span></a>
+      <a href="https://wa.me/919905889625" target="_blank" rel="noopener" class="pill-social pill-wa" title="WhatsApp Chat" aria-label="WhatsApp Chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+      </a>
+      <a href="https://t.me/Prkr2022" target="_blank" rel="noopener" class="pill-social pill-tg" title="Telegram Chat" aria-label="Telegram Chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      </a>
+      <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+        <svg id="themeSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <div class="top-avatar" data-goto="home" title="Dr. Prince Kumar">
+        <img src="icons/profile.jpg" alt="Dr. Prince Kumar" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Top Navigation (right below top bar) -->
+  <nav class="mobile-top-nav" aria-label="Mobile Navigation">
+    <button class="mnav active" data-view="home">Home</button>
+    <button class="mnav" data-view="drills">Quick Drills</button>
+    <button class="mnav" data-view="pdf-cbt">PDF-to-CBT</button>
+    <button class="mnav" data-view="modules">Allen Modules</button>
+    <button class="mnav" data-view="calculator">Marks</button>
+    <button class="mnav" data-view="saved">Saved</button>
+    <button class="mnav" data-view="theater">Theater CBT</button>
+  </nav>
+
+  <div class="shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="nav-btn active" data-view="home">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="nav-txt">Home</span>
+      </button>
+      <button class="nav-btn" data-view="drills">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span class="nav-txt">Quick Drills</span>
+      </button>
+      <button class="nav-btn" data-view="pdf-cbt">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="nav-txt">PDF-to-CBT</span>
+      </button>
+      <button class="nav-btn" data-view="modules">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="nav-txt">Allen Modules</span>
+        <span class="nav-badge badge-buy">BUY</span>
+      </button>
+      <button class="nav-btn" data-view="calculator">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="15"/></svg>
+        <span class="nav-txt">Marks Calculator</span>
+      </button>
+      <button class="nav-btn" data-view="saved">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span class="nav-txt">Saved / History</span>
+        <span class="nav-badge badge-cnt" id="savedCountBadge">0</span>
+      </button>
+      <button class="nav-btn theater-link" data-view="theater">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 7 15 10 10 13 10 7"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span class="nav-txt">Theater CBT</span>
+      </button>
+
+      <div class="sidebar-foot">
+        <a class="wa-foot-pill" href="https://wa.me/919905889625" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42z"/></svg>
+          <span>+91 99058 89625</span>
+        </a>
+        <a class="tg-foot-pill" href="https://t.me/Prkr2022" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>@Prkr2022</span>
+        </a>
+        <div class="foot-note">
+          Dr. Prince Kumar &bull; Official NEET CBT Gateway &bull; <a href="#privacy" data-goto="privacy">Privacy</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <div class="dna-banner">
+            <img src="icons/banner.jpg" alt="NEET CBT Live Engine Banner" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <div class="live-pill"><span class="live-dot"></span> LIVE NTA ENGINE</div>
+          </div>
+
+          <div class="channel-bar">
+            <div class="channel-id">
+              <div class="channel-avatar">
+                <img src="icons/profile.jpg" alt="Dr. Prince Kumar" />
+              </div>
+              <div>
+                <div class="ch-name">
+                  Dr. Prince Kumar
+                  <span class="verified" title="Official">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+                <div class="ch-sub">Official NEET CBT &amp; PDF-to-Test Engine</div>
+                <div class="ch-meta">@drprincekumar &bull; +4 / -1 Marking &bull; <a href="https://prince-cbt.netlify.app" target="_blank" rel="noopener" style="font-weight:700;">prince-cbt.netlify.app</a></div>
+              </div>
+            </div>
+
+            <div class="ch-actions">
+              <a class="btn btn-cta" id="btnLaunchHero" href="https://prince-cbt.netlify.app" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><polygon points="10 7 15 10 10 13 10 7"/></svg>
+                Launch NEET CBT
+              </a>
+              <a class="btn btn-emerald web-only-apk" href="./Prince-CBT.apk" download="Prince-CBT.apk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download App (APK)
+              </a>
+              <a class="btn btn-buy" href="https://t.me/allen_pw_aakaah_study_module" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                Buy Allen Modules
+              </a>
+              <button class="btn btn-ghost" id="btnShareApp">Share</button>
+              <a class="btn btn-wa" href="https://wa.me/919905889625" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-tg" href="https://t.me/Prkr2022" target="_blank" rel="noopener">Telegram</a>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="sec-head">
+          <div class="sec-left"><h2>Quick Drills (Shorts)</h2></div>
+        </div>
+        <div class="shorts-strip" id="shortsContainer"></div>
+
+        <div class="sec-head">
+          <div class="sec-left"><h2>NEET CBT Test Feed</h2></div>
+        </div>
+        <div class="chip-row" id="homeFeedFilters">
+          <button class="chip active" data-hfilter="All">All</button>
+          <button class="chip" data-hfilter="Full Syllabus">Full Syllabus</button>
+          <button class="chip" data-hfilter="Physics">Physics</button>
+          <button class="chip" data-hfilter="Chemistry">Chemistry</button>
+          <button class="chip" data-hfilter="Biology">Biology</button>
+        </div>
+        <div class="feed-grid" id="homeFeedContainer"></div>
+      </section>
+
+      <!-- QUICK DRILLS VIEW -->
+      <section id="view-drills" class="view">
+        <div class="sec-head">
+          <div class="sec-left">
+            <h2>Quick Drills (Shorts)</h2>
+            <span class="count-pill">Rapid Practice</span>
+          </div>
+        </div>
+        <div class="yt-grid" id="drillsGrid"></div>
+      </section>
+
+      <!-- PDF-TO-CBT VIEW -->
+      <section id="view-pdf-cbt" class="view">
+        <div class="panel" style="max-width:680px;margin:20px auto;text-align:center;padding:34px 22px;">
+          <div style="width:76px;height:76px;border-radius:22px;background:var(--emerald-soft);color:var(--emerald);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;border:1.5px solid rgba(16,185,129,0.35);">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polygon points="10 12 15 15 10 18 10 12" fill="currentColor"/></svg>
+          </div>
+          <h2 style="font-size:1.38rem;font-weight:800;margin-bottom:10px;">PDF-to-CBT Exam Engine</h2>
+          <p style="color:var(--muted);font-size:0.94rem;max-width:520px;margin:0 auto 24px;line-height:1.55;">
+            Apna koi bhi Allen, Aakash, ya scanned NEET coaching PDF upload karein aur use turant NTA-style 180-question CBT test mein badal dein.<br/>
+            Live 3-hour timer, 4-color question palette, aur +4/-1 automatic scorecard ke saath real exam practice karein.
+          </p>
+          <a href="https://prince-cbt.netlify.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 34px;border-radius:16px;background:var(--emerald);color:#052e16;font-size:1.08rem;font-weight:800;box-shadow:0 8px 24px rgba(16,185,129,0.32);transition:transform 0.15s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <span>Launch CBT</span>
+          </a>
+          <div style="margin-top:14px;font-size:0.8rem;color:var(--muted);">Opens live portal: <strong style="color:var(--emerald);">prince-cbt.netlify.app</strong></div>
+        </div>
+      </section>
+
+      <!-- ALLEN MODULES VIEW -->
+      <section id="view-modules" class="view">
+        <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-bottom:18px;">
+          <div style="width:220px;max-width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1.5px solid var(--border);flex-shrink:0;box-shadow:0 8px 24px rgba(0,0,0,0.22);">
+            <img src="icons/allen-module.jpg" alt="Allen Study Modules Book Set" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div style="flex:1;min-width:230px;">
+            <span style="display:inline-block;font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--emerald-soft);color:var(--emerald);margin-bottom:8px;">OFFICIAL STUDY MATERIAL</span>
+            <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:6px;">Allen Study Modules (PDF Package)</h2>
+            <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;line-height:1.5;">
+              Complete Physics, Chemistry &amp; Biology Allen Modules PDF package direct Telegram channel se paayein.
+            </p>
+            <a href="https://t.me/allen_pw_aakaah_study_module" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:14px;background:var(--emerald);color:#052e16;font-size:0.98rem;font-weight:800;box-shadow:0 6px 20px rgba(16,185,129,0.3);">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+              <span>PDF Buy (Open Telegram)</span>
+            </a>
+          </div>
+        </div>
+        <div class="panel">
+          <div style="margin-bottom:14px;">
+            <h3 style="font-size:1.02rem;font-weight:800;">Chapter-Wise Revision Tracker</h3>
+          </div>
+          <div class="chip-row" id="modFilters">
+            <button class="chip active" data-sub="All">All</button>
+            <button class="chip" data-sub="Physics">Physics</button>
+            <button class="chip" data-sub="Chemistry">Chemistry</button>
+            <button class="chip" data-sub="Biology">Biology</button>
+          </div>
+          <div class="row-list" id="moduleList"></div>
+        </div>
+      </section>
+
+      <!-- MARKS CALCULATOR VIEW -->
+      <section id="view-calculator" class="view">
+        <div class="panel">
+          <h2 style="margin-bottom:4px;">NEET Marks Calculator (+4 / -1)</h2>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px;">Instant 720-mark score, negative marking, aur accuracy calculate karein.</p>
+          <div class="stats-row">
+            <div class="stat-box"><div class="stat-val" id="calcTotal">0 / 720</div><div class="stat-lbl">Total Score</div></div>
+            <div class="stat-box"><div class="stat-val" id="calcAcc">0%</div><div class="stat-lbl">Accuracy</div></div>
+            <div class="stat-box"><div class="stat-val" id="calcNeg" style="color:var(--danger);">0</div><div class="stat-lbl">Negative</div></div>
+            <div class="stat-box"><div class="stat-val" id="calcAtt" style="color:var(--blue);">0 / 180</div><div class="stat-lbl">Attempted</div></div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="calc-table">
+              <thead><tr><th>Subject (45 Q)</th><th>Correct (+4)</th><th>Wrong (-1)</th><th>Score</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Physics</strong></td><td><input type="number" id="phyC" min="0" max="45" value="0"/></td><td><input type="number" id="phyW" min="0" max="45" value="0"/></td><td><strong id="phyM">0</strong> / 180</td></tr>
+                <tr><td><strong>Chemistry</strong></td><td><input type="number" id="chemC" min="0" max="45" value="0"/></td><td><input type="number" id="chemW" min="0" max="45" value="0"/></td><td><strong id="chemM">0</strong> / 180</td></tr>
+                <tr><td><strong>Botany</strong></td><td><input type="number" id="botC" min="0" max="45" value="0"/></td><td><input type="number" id="botW" min="0" max="45" value="0"/></td><td><strong id="botM">0</strong> / 180</td></tr>
+                <tr><td><strong>Zoology</strong></td><td><input type="number" id="zooC" min="0" max="45" value="0"/></td><td><input type="number" id="zooW" min="0" max="45" value="0"/></td><td><strong id="zooM">0</strong> / 180</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <input type="text" id="calcLabel" placeholder="Test Name (e.g. Allen Major #4)" style="flex:1;min-width:190px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);"/>
+            <button class="btn btn-emerald" id="btnSaveCalc">Save to History</button>
+            <button class="btn btn-ghost" id="btnResetCalc">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVED / HISTORY VIEW -->
+      <section id="view-saved" class="view">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2>Saved &amp; History</h2>
+              <p style="color:var(--muted);font-size:0.84rem;">Saved CBT scores, Marks Calculator entries, aur bookmarked modules.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-sm" id="btnExport">Export JSON</button>
+              <button class="btn btn-ghost btn-sm" id="btnClearHist">Clear All</button>
+            </div>
+          </div>
+          <div id="historyBox"></div>
+        </div>
+      </section>
+
+      <!-- THEATER CBT VIEW -->
+      <section id="view-theater" class="view">
+        <div class="cbt-top">
+          <div>
+            <strong id="cbtTitle">NTA NEET UG Official Pattern Mock</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">+4 Correct &bull; -1 Wrong &bull; Keys: 1-4, N, P, M</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="timer-pill" id="cbtTimer">00:15:00</span>
+            <button class="btn btn-danger btn-sm" id="btnSubmitCbt">Submit Test</button>
+          </div>
+        </div>
+
+        <div id="cbtExamArea" class="cbt-grid">
+          <div class="q-box">
+            <div class="q-head">
+              <span id="qCounter">Question 1 of 10</span>
+              <span id="qSub" style="color:var(--emerald);font-weight:700;">Physics</span>
+            </div>
+            <div class="q-txt" id="qText">Loading...</div>
+            <div class="opts" id="optList"></div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" id="btnPrev">Previous</button>
+                <button class="btn btn-ghost btn-sm" id="btnClear">Clear</button>
+                <button class="btn btn-purple btn-sm" id="btnMark">Mark Review</button>
+              </div>
+              <button class="btn btn-emerald btn-sm" id="btnNext">Save &amp; Next</button>
+            </div>
+          </div>
+
+          <aside class="pal-box">
+            <strong style="display:block;font-size:0.9rem;margin-bottom:10px;">NTA Question Palette</strong>
+            <div class="pal-leg">
+              <span><i class="dot" style="background:var(--emerald);"></i>Answered</span>
+              <span><i class="dot" style="background:var(--danger);"></i>Not Answered</span>
+              <span><i class="dot" style="background:var(--purple);"></i>Marked</span>
+              <span><i class="dot" style="background:var(--surface-2);border:1px solid var(--border);"></i>Not Visited</span>
+            </div>
+            <div class="pal-grid" id="palGrid"></div>
+          </aside>
+        </div>
+
+        <div id="cbtResultArea" class="panel" style="display:none;"></div>
+      </section>
+
+      <!-- INLINE PRIVACY VIEW -->
+      <section id="view-privacy" class="view">
+        <div class="panel">
+          <h2 style="margin-bottom:8px;">Privacy Policy — Prince CBT</h2>
+          <p style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">Developer: Dr. Prince Kumar &bull; Effective: November 28, 2026</p>
+          <p style="font-size:0.9rem;margin-bottom:10px;">Prince CBT is an educational NEET CBT practice application for students aged 13+. No login or account registration is required.</p>
+          <p style="font-size:0.9rem;margin-bottom:10px;">All CBT attempts, Marks Calculator entries, Allen Module progress, and selected PDFs stay 100% locally on your device (<code>localStorage</code>) and are never uploaded to external servers.</p>
+          <p style="font-size:0.9rem;margin-bottom:14px;">Support: <a href="https://wa.me/919905889625" target="_blank" rel="noopener">WhatsApp</a> &bull; <a href="https://t.me/Prkr2022" target="_blank" rel="noopener">Telegram</a></p>
+          <button class="btn btn-ghost btn-sm" data-goto="home">&larr; Back to Home</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    const SAMPLE_QS = [
+      { subject: 'Physics', q: 'The dimensional formula of Planck’s constant (h) is the same as that of:', options: ['Linear momentum', 'Angular momentum', 'Force', 'Energy'], ans: 1 },
+      { subject: 'Physics', q: 'A body of mass 2 kg moves with an acceleration of 3 m/s². The net force acting on the body is:', options: ['1.5 N', '5 N', '6 N', '9 N'], ans: 2 },
+      { subject: 'Physics', q: 'Which electromagnetic wave has the shortest wavelength?', options: ['Microwaves', 'Ultraviolet rays', 'X-rays', 'Gamma rays'], ans: 3 },
+      { subject: 'Chemistry', q: 'The hybridization of carbon in methane (CH₄) is:', options: ['sp', 'sp²', 'sp³', 'dsp²'], ans: 2 },
+      { subject: 'Chemistry', q: 'What is the pH of a 0.001 M HCl aqueous solution at 25°C?', options: ['1', '2', '3', '11'], ans: 2 },
+      { subject: 'Chemistry', q: 'At constant temperature, pressure of a fixed gas varies inversely with volume according to:', options: ['Charles’s Law', 'Boyle’s Law', 'Avogadro’s Law', 'Gay-Lussac’s Law'], ans: 1 },
+      { subject: 'Biology', q: 'Which organelle is known as the powerhouse of the cell?', options: ['Ribosome', 'Golgi apparatus', 'Mitochondria', 'Lysosome'], ans: 2 },
+      { subject: 'Biology', q: 'Normal human diastolic and systolic blood pressure is approximately:', options: ['80 mmHg and 120 mmHg', '120 mmHg and 80 mmHg', '60 mmHg and 100 mmHg', '90 mmHg and 140 mmHg'], ans: 0 },
+      { subject: 'Biology', q: 'DNA replication in eukaryotic cells occurs during which phase?', options: ['G1 phase', 'S phase', 'G2 phase', 'M phase'], ans: 1 },
+      { subject: 'Biology', q: 'Which hormone is secreted by beta cells of Islets of Langerhans?', options: ['Glucagon', 'Insulin', 'Adrenaline', 'Thyroxine'], ans: 1 }
+    ];
+
+    const FEED_ITEMS = [
+      { id: 'mock-1', title: 'NTA NEET UG Official Pattern Sample Mock Test #1 (180 Qs)', cat: 'Full Syllabus', th: 'th-green', badge: 'NTA 180-Q MOCK', dur: '180 Qs • 3h 00m', sub: '45 Phy + 45 Chem + 90 Bio • Direct Practice', mins: 15, subj: 'All' },
+      { id: 'mock-2', title: 'NTA NEET UG Official Pattern Sample Mock Test #2 (180 Qs)', cat: 'Full Syllabus', th: 'th-teal', badge: 'NTA 180-Q MOCK', dur: '180 Qs • 3h 00m', sub: 'Full Syllabus 720 Marks • Instant Scorecard', mins: 15, subj: 'All' },
+      { id: 'buy-allen', title: 'Buy Allen Study Modules — Full Package (Phy, Chem, Bio)', cat: 'Full Syllabus', th: 'th-blue', badge: 'TELEGRAM STORE', dur: 'FULL PACKAGE', sub: 'Order Direct via Official Telegram Channel', external: 'https://t.me/allen_pw_aakaah_study_module', live: true },
+      { id: 'phy-1', title: 'Physics Mechanics, Optics & Modern Physics CBT', cat: 'Physics', th: 'th-orange', badge: 'PHYSICS CBT', dur: '45 Qs • 45m', sub: 'High-yield NCERT Physics numericals & concepts', mins: 10, subj: 'Physics' },
+      { id: 'chem-1', title: 'Chemistry Physical, Organic & Inorganic Mock', cat: 'Chemistry', th: 'th-purple', badge: 'CHEMISTRY CBT', dur: '45 Qs • 45m', sub: 'Timed Chemistry drill with +4/-1 negative marking', mins: 10, subj: 'Chemistry' },
+      { id: 'bio-1', title: 'NCERT Biology Line-by-Line Rapid Mock Test', cat: 'Biology', th: 'th-green', badge: 'BIOLOGY CBT', dur: '90 Qs • 60m', sub: 'Botany & Zoology high-yield NCERT questions', mins: 12, subj: 'Biology' }
+    ];
+
+    const ALLEN_MODS = [
+      { id: 'p1', sub: 'Physics', title: 'Module 1: Units, Dimensions & Kinematics' },
+      { id: 'p2', sub: 'Physics', title: 'Module 2: Laws of Motion, Work, Energy & Power' },
+      { id: 'p3', sub: 'Physics', title: 'Module 3: Electrostatics & Current Electricity' },
+      { id: 'p4', sub: 'Physics', title: 'Module 4: Ray Optics & Modern Physics' },
+      { id: 'c1', sub: 'Chemistry', title: 'Module 1: Mole Concept, Atomic Structure & Bonding' },
+      { id: 'c2', sub: 'Chemistry', title: 'Module 2: Thermodynamics & Ionic Equilibrium' },
+      { id: 'c3', sub: 'Chemistry', title: 'Module 3: GOC, Hydrocarbons & Aldehydes' },
+      { id: 'b1', sub: 'Biology', title: 'Module 1: Cell Biology & Biomolecules' },
+      { id: 'b2', sub: 'Biology', title: 'Module 2: Human Physiology (Digestion to Neural)' },
+      { id: 'b3', sub: 'Biology', title: 'Module 3: Genetics, Molecular Basis & Biotech' }
+    ];
+
+    const KEYS = { theme: 'prince_cbt_theme', hist: 'prince_cbt_hist', mods: 'prince_cbt_mods' };
+    const getStore = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+    const setStore = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+    const toastEl = document.getElementById('toast');
+    let tmr = null;
+    function toast(m) {
+      toastEl.textContent = m;
+      toastEl.classList.add('show');
+      clearTimeout(tmr);
+      tmr = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    /* Theme */
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('metaThemeColor').setAttribute('content', t === 'dark' ? '#0f0f0f' : '#ffffff');
+      localStorage.setItem(KEYS.theme, t);
+    }
+    applyTheme(localStorage.getItem(KEYS.theme) || 'dark');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    /* Navigation + Android Back Button */
+    let activeView = 'home';
+    function switchView(id, push = true) {
+      const el = document.getElementById('view-' + id);
+      if (!el) return;
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === id));
+      activeView = id;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (push) { try { history.pushState({ view: id }, '', '#' + id); } catch {} }
+      if (id === 'saved') renderHistory();
+      if (id === 'modules') renderModules();
+      if (id === 'drills') renderDrills();
+    }
+    window.addEventListener('popstate', (e) => switchView((e.state && e.state.view) || 'home', false));
+    document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.querySelectorAll('[data-goto]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); switchView(b.dataset.goto); }));
+    document.getElementById('brandHome').addEventListener('click', () => switchView('home'));
+    document.getElementById('sidebarToggle').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('collapsed'));
+
+    /* Share Button */
+    document.getElementById('btnShareApp').addEventListener('click', async () => {
+      const data = { title: 'Prince CBT', text: 'Practice NTA NEET CBT Mock Tests on Prince CBT!', url: location.href };
+      if (navigator.share) { try { await navigator.share(data); return; } catch {} }
+      try { await navigator.clipboard.writeText(location.href); toast('Link copied!'); } catch { toast('Share: prince-cbt.netlify.app'); }
+    });
+
+    /* Feed & Drills */
+    let feedFilter = 'All', query = '';
+    function cardHtml(item) {
+      return `
+        <article class="yt-card" data-card-id="${item.id}">
+          <div class="yt-thumb ${item.th}">
+            ${item.live ? '<span class="th-live">• LIVE CBT</span>' : ''}
+            <div class="th-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="th-label">${item.badge}</span>
+            ${item.external ? '<span class="th-buy-cta">▶ Buy Package</span>' : ''}
+            <span class="th-dur">${item.dur}</span>
+          </div>
+          <div class="yt-meta">
+            <div class="mini-av"><img src="icons/profile.jpg" alt="Dr. Prince Kumar" /></div>
+            <div>
+              <div class="yt-title" style="${item.external ? 'color:var(--emerald);' : ''}">${item.title}</div>
+              <div class="yt-sub">Dr. Prince Kumar ✓ &bull; +4 / -1 Pattern</div>
+              <div class="yt-sub">${item.sub}</div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function bindCards(container) {
+      container.querySelectorAll('.yt-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const item = FEED_ITEMS.find((x) => x.id === card.dataset.cardId);
+          if (!item) return;
+          if (item.external) { window.open(item.external, '_blank', 'noopener'); return; }
+          const qs = item.subj === 'All' ? SAMPLE_QS : SAMPLE_QS.filter((q) => q.subject === item.subj);
+          startCbt(item.title, qs, item.mins);
+        });
+      });
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById('feedGrid');
+      if (!grid) return;
+      const list = FEED_ITEMS.filter((i) => {
+        const cOk = feedFilter === 'All' || i.cat === feedFilter;
+        const qOk = !query || i.title.toLowerCase().includes(query) || i.cat.toLowerCase().includes(query);
+        return cOk && qOk;
+      });
+      const pill = document.getElementById('feedCountPill');
+      if (pill) pill.textContent = `${list.length} tests`;
+      grid.innerHTML = list.map(cardHtml).join('');
+      bindCards(grid);
+    }
+
+    function renderDrills() {
+      const grid = document.getElementById('drillsGrid');
+      grid.innerHTML = FEED_ITEMS.filter((i) => !i.external).map(cardHtml).join('');
+      bindCards(grid);
+    }
+
+    const ffEl = document.getElementById('feedFilters'); if (ffEl) ffEl.addEventListener('click', (e) => {
+      const c = e.target.closest('.chip'); if (!c) return;
+      document.querySelectorAll('#feedFilters .chip').forEach((x) => x.classList.remove('active'));
+      c.classList.add('active');
+      feedFilter = c.dataset.filter;
+      renderFeed();
+    });
+
+    document.getElementById('globalSearch').addEventListener('input', (e) => {
+      query = e.target.value.trim().toLowerCase();
+      renderFeed();
+      if (activeView === 'modules') renderModules();
+    });
+
+
+
+    /* PDF-to-CBT opens live portal via dedicated Launch CBT card */
+
+    /* Allen Modules */
+    let modSub = 'All';
+    function renderModules() {
+      const saved = getStore(KEYS.mods, {});
+      const list = ALLEN_MODS.filter((m) => (modSub === 'All' || m.sub === modSub) && (!query || m.title.toLowerCase().includes(query)));
+      const box = document.getElementById('moduleList');
+      box.innerHTML = list.map((m) => {
+        const st = saved[m.id] || {};
+        return `
+          <div class="item-row">
+            <div class="item-left">
+              <input type="checkbox" class="mod-cb" data-md="${m.id}" ${st.done ? 'checked' : ''} />
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;${st.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${m.title}</div>
+                <div style="font-size:0.78rem;color:var(--muted);">${m.sub} &bull; Allen Module</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-sm" data-ms="${m.id}">${st.saved ? 'Saved' : 'Save'}</button>
+              <button class="btn btn-emerald btn-sm" data-mp="${m.sub}" data-mt="${m.title}">Practice</button>
+            </div>
+          </div>`;
+      }).join('');
+      box.querySelectorAll('[data-md]').forEach((cb) => cb.addEventListener('change', () => {
+        const s = getStore(KEYS.mods, {}); s[cb.dataset.md] = { ...(s[cb.dataset.md] || {}), done: cb.checked }; setStore(KEYS.mods, s); renderModules();
+      }));
+      box.querySelectorAll('[data-ms]').forEach((b) => b.addEventListener('click', () => {
+        const s = getStore(KEYS.mods, {}); const cur = s[b.dataset.ms] || {}; s[b.dataset.ms] = { ...cur, saved: !cur.saved }; setStore(KEYS.mods, s); renderModules(); updateSavedCount();
+      }));
+      box.querySelectorAll('[data-mp]').forEach((b) => b.addEventListener('click', () => {
+        startCbt(b.dataset.mt, SAMPLE_QS.filter((q) => q.subject === b.dataset.mp), 10);
+      }));
+    }
+    document.getElementById('modFilters').addEventListener('click', (e) => {
+      const c = e.target.closest('.chip'); if (!c) return;
+      document.querySelectorAll('#modFilters .chip').forEach((x) => x.classList.remove('active'));
+      c.classList.add('active'); modSub = c.dataset.sub; renderModules();
+    });
+
+    /* Marks Calculator */
+    const cRows = [['phyC','phyW','phyM'],['chemC','chemW','chemM'],['botC','botW','botM'],['zooC','zooW','zooM']];
+    function updCalc() {
+      let tot = 0, cor = 0, wrg = 0;
+      cRows.forEach(([c, w, m]) => {
+        const cv = Math.max(0, Math.min(45, parseInt(document.getElementById(c).value, 10) || 0));
+        const wv = Math.max(0, Math.min(45 - cv, parseInt(document.getElementById(w).value, 10) || 0));
+        const sc = cv * 4 - wv;
+        document.getElementById(m).textContent = sc;
+        tot += sc; cor += cv; wrg += wv;
+      });
+      const att = cor + wrg;
+      const acc = att ? Math.round((cor / att) * 100) : 0;
+      document.getElementById('calcTotal').textContent = `${tot} / 720`;
+      document.getElementById('calcAcc').textContent = `${acc}%`;
+      document.getElementById('calcNeg').textContent = `-${wrg}`;
+      document.getElementById('calcAtt').textContent = `${att} / 180`;
+      return { tot, cor, wrg, acc };
+    }
+    cRows.forEach(([c, w]) => {
+      document.getElementById(c).addEventListener('input', updCalc);
+      document.getElementById(w).addEventListener('input', updCalc);
+    });
+    document.getElementById('btnResetCalc').addEventListener('click', () => {
+      cRows.forEach(([c, w]) => { document.getElementById(c).value = 0; document.getElementById(w).value = 0; });
+      document.getElementById('calcLabel').value = ''; updCalc();
+    });
+    document.getElementById('btnSaveCalc').addEventListener('click', () => {
+      const r = updCalc();
+      const hist = getStore(KEYS.hist, []);
+      hist.unshift({ type: 'Marks', title: document.getElementById('calcLabel').value.trim() || 'NEET Marks Entry', score: `${r.tot} / 720`, detail: `Correct: ${r.cor}, Wrong: ${r.wrg}, Acc: ${r.acc}%`, date: new Date().toLocaleString() });
+      setStore(KEYS.hist, hist); updateSavedCount(); toast('Saved to History!');
+    });
+
+    /* Saved / History */
+    function updateSavedCount() {
+      const h = getStore(KEYS.hist, []).length;
+      const m = Object.values(getStore(KEYS.mods, {})).filter((x) => x.saved).length;
+      document.getElementById('savedCountBadge').textContent = h + m;
+    }
+    function renderHistory() {
+      const hist = getStore(KEYS.hist, []);
+      const box = document.getElementById('historyBox');
+      if (!hist.length) { box.innerHTML = '<p style="color:var(--muted);padding:24px 0;text-align:center;">No saved attempts yet.</p>'; return; }
+      box.innerHTML = '<div class="row-list">' + hist.map((h) => `
+        <div class="item-row">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">${h.title} <span style="color:var(--emerald);font-size:0.75rem;">(${h.type})</span></div>
+            <div style="font-size:0.78rem;color:var(--muted);">${h.detail} &bull; ${h.date}</div>
+          </div>
+          <strong style="color:var(--emerald);">${h.score}</strong>
+        </div>`).join('') + '</div>';
+    }
+    document.getElementById('btnClearHist').addEventListener('click', () => { setStore(KEYS.hist, []); renderHistory(); updateSavedCount(); toast('History cleared'); });
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const b = new Blob([JSON.stringify({ history: getStore(KEYS.hist, []), modules: getStore(KEYS.mods, {}) }, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = 'prince-cbt-backup.json'; a.click(); URL.revokeObjectURL(u);
+    });
+
+    /* Theater CBT Engine */
+    let cbt = { title: '', qs: SAMPLE_QS, cur: 0, ans: {}, vis: {}, mk: {}, sec: 900, id: null, done: false };
+    const fmt = (s) => [Math.floor(s/3600), Math.floor((s%3600)/60), s%60].map((v) => String(v).padStart(2,'0')).join(':');
+
+    function startCbt(title, qs, mins) {
+      clearInterval(cbt.id);
+      cbt = { title, qs: qs.length ? qs : SAMPLE_QS, cur: 0, ans: {}, vis: { 0: true }, mk: {}, sec: mins * 60, id: null, done: false };
+      document.getElementById('cbtTitle').textContent = title;
+      document.getElementById('cbtExamArea').style.display = 'grid';
+      document.getElementById('cbtResultArea').style.display = 'none';
+      switchView('theater');
+      renderQ(); renderPal();
+      const tEl = document.getElementById('cbtTimer');
+      tEl.textContent = fmt(cbt.sec); tEl.classList.remove('warn');
+      cbt.id = setInterval(() => {
+        cbt.sec--; tEl.textContent = fmt(Math.max(0, cbt.sec));
+        if (cbt.sec <= 120) tEl.classList.add('warn');
+        if (cbt.sec <= 0) submitCbt();
+      }, 1000);
+    }
+
+    function renderQ() {
+      const q = cbt.qs[cbt.cur]; cbt.vis[cbt.cur] = true;
+      document.getElementById('qCounter').textContent = `Question ${cbt.cur + 1} of ${cbt.qs.length}`;
+      document.getElementById('qSub').textContent = q.subject;
+      document.getElementById('qText').textContent = q.q;
+      const letters = ['A','B','C','D'], sel = cbt.ans[cbt.cur];
+      const box = document.getElementById('optList');
+      box.innerHTML = q.options.map((o, i) => `<button class="opt ${sel===i?'sel':''}" data-o="${i}"><span class="opt-k">${letters[i]}</span><span>${o}</span></button>`).join('');
+      box.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { cbt.ans[cbt.cur] = parseInt(b.dataset.o, 10); renderQ(); renderPal(); }));
+    }
+
+    function renderPal() {
+      const g = document.getElementById('palGrid');
+      g.innerHTML = cbt.qs.map((_, i) => {
+        const a = typeof cbt.ans[i] === 'number', m = !!cbt.mk[i], v = !!cbt.vis[i];
+        let cls = 'pal-btn' + (i === cbt.cur ? ' cur' : '');
+        if (a && m) cls += ' ans-rev'; else if (m) cls += ' rev'; else if (a) cls += ' ans'; else if (v) cls += ' na';
+        return `<button class="${cls}" data-i="${i}">${i + 1}</button>`;
+      }).join('');
+      g.querySelectorAll('.pal-btn').forEach((b) => b.addEventListener('click', () => { cbt.cur = parseInt(b.dataset.i, 10); renderQ(); renderPal(); }));
+    }
+
+    function submitCbt() {
+      if (cbt.done) return; cbt.done = true; clearInterval(cbt.id);
+      let cor = 0, wrg = 0, un = 0, keyed = 0;
+      cbt.qs.forEach((q, i) => {
+        const s = cbt.ans[i]; if (typeof s !== 'number') { un++; return; }
+        if (typeof q.ans === 'number') { keyed++; if (s === q.ans) cor++; else wrg++; }
+      });
+      const scText = keyed ? `${cor * 4 - wrg} / ${cbt.qs.length * 4}` : `${cbt.qs.length - un} / ${cbt.qs.length} Attempted`;
+      const hist = getStore(KEYS.hist, []);
+      hist.unshift({ type: 'CBT', title: cbt.title, score: scText, detail: `Correct: ${cor}, Wrong: ${wrg}, Unattempted: ${un}`, date: new Date().toLocaleString() });
+      setStore(KEYS.hist, hist); updateSavedCount();
+      document.getElementById('cbtExamArea').style.display = 'none';
+      const r = document.getElementById('cbtResultArea'); r.style.display = 'block';
+      r.innerHTML = `<h2 style="margin-bottom:12px;">Result — ${cbt.title}</h2>
+        <div class="stats-row">
+          <div class="stat-box"><div class="stat-val">${scText}</div><div class="stat-lbl">Score</div></div>
+          <div class="stat-box"><div class="stat-val">${cor}</div><div class="stat-lbl">Correct (+4)</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--danger);">${wrg}</div><div class="stat-lbl">Wrong (-1)</div></div>
+          <div class="stat-box"><div class="stat-val" style="color:var(--muted);">${un}</div><div class="stat-lbl">Unattempted</div></div>
+        </div>
+        <button class="btn btn-emerald" id="btnHomeRes">Back to Home</button>`;
+      document.getElementById('btnHomeRes').addEventListener('click', () => switchView('home'));
+      toast('Test Submitted!');
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => { if (cbt.cur > 0) { cbt.cur--; renderQ(); renderPal(); } });
+    document.getElementById('btnNext').addEventListener('click', () => { if (cbt.cur < cbt.qs.length - 1) { cbt.cur++; renderQ(); renderPal(); } else toast('Last question reached!'); });
+    document.getElementById('btnClear').addEventListener('click', () => { delete cbt.ans[cbt.cur]; renderQ(); renderPal(); });
+    document.getElementById('btnMark').addEventListener('click', () => { cbt.mk[cbt.cur] = !cbt.mk[cbt.cur]; if (cbt.cur < cbt.qs.length - 1) cbt.cur++; renderQ(); renderPal(); });
+    document.getElementById('btnSubmitCbt').addEventListener('click', submitCbt);
+
+    document.addEventListener('keydown', (e) => {
+      if (activeView !== 'theater' || cbt.done || ['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'n' || e.key === 'N') document.getElementById('btnNext').click();
+      if (e.key === 'p' || e.key === 'P') document.getElementById('btnPrev').click();
+      if (e.key === 'm' || e.key === 'M') document.getElementById('btnMark').click();
+      if (['1','2','3','4'].includes(e.key)) { cbt.ans[cbt.cur] = parseInt(e.key, 10) - 1; renderQ(); renderPal(); }
+    });
+
+
+    /* Home Quick Drills (Shorts) & NEET CBT Test Feed */
+    const HOME_DRILLS = [
+      { id: 'drill-phy', title: 'Physics Formula Sprint', subject: 'Physics', tag: 'tag-phy', mins: 10, count: 3 },
+      { id: 'drill-chem', title: 'Organic & Physical Quick Drill', subject: 'Chemistry', tag: 'tag-chem', mins: 10, count: 3 },
+      { id: 'drill-bio', title: 'NCERT Biology Rapid Fire', subject: 'Biology', tag: 'tag-bio', mins: 10, count: 4 },
+      { id: 'drill-mix', title: 'NEET Mini Mock (10 Q)', subject: 'Full Syllabus', tag: 'tag-full', mins: 15, count: 10 }
+    ];
+    const HOME_FEED_TESTS = [
+      { id: 'neet-full-1', title: 'NTA NEET Full-Pattern Demo CBT', category: 'Full Syllabus', thumb: 'thumb-blue', badge: '15 Min • Demo', desc: 'Complete NTA interface with 4-color question palette, +4/-1 scoring, and instant scorecard.', mins: 15, subject: 'All' },
+      { id: 'phy-mech-1', title: 'Physics Mechanics & Waves Drill', category: 'Physics', thumb: 'thumb-purple', badge: '10 Min • Physics', desc: 'High-yield NCERT Physics questions with per-question tracking and mark-for-review.', mins: 10, subject: 'Physics' },
+      { id: 'chem-core-1', title: 'Chemistry Bonding & Equilibrium CBT', category: 'Chemistry', thumb: 'thumb-amber', badge: '10 Min • Chemistry', desc: 'Timed Chemistry CBT test designed for speed and accuracy under negative marking.', mins: 10, subject: 'Chemistry' },
+      { id: 'bio-ncert-1', title: 'NCERT Biology High-Yield Mock', category: 'Biology', thumb: 'thumb-emerald', badge: '12 Min • Biology', desc: 'Line-by-line NCERT Cell Biology, Physiology, and Genetics practice set.', mins: 12, subject: 'Biology' }
+    ];
+    let homeFeedCat = 'All';
+
+    function renderHomeShorts() {
+      const box = document.getElementById('shortsContainer');
+      if (!box) return;
+      box.innerHTML = HOME_DRILLS.map((d) => `
+        <div class="short-card" data-hdrill="${d.id}">
+          <div>
+            <span class="short-tag ${d.tag}">${d.subject}</span>
+            <div class="short-title">${d.title}</div>
+          </div>
+          <div class="short-meta">${d.count} Qs &bull; ${d.mins} Min</div>
+        </div>`).join('');
+      box.querySelectorAll('.short-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const d = HOME_DRILLS.find((x) => x.id === card.dataset.hdrill);
+          const qs = d.subject === 'Full Syllabus' ? SAMPLE_QS : SAMPLE_QS.filter((q) => q.subject === d.subject);
+          startCbt(d.title, qs, d.mins);
+        });
+      });
+    }
+
+    function renderHomeFeed() {
+      const box = document.getElementById('homeFeedContainer');
+      if (!box) return;
+      const items = HOME_FEED_TESTS.filter((t) => {
+        const cOk = homeFeedCat === 'All' || t.category === homeFeedCat;
+        const qOk = !query || t.title.toLowerCase().includes(query) || t.category.toLowerCase().includes(query);
+        return cOk && qOk;
+      });
+      if (!items.length) {
+        box.innerHTML = `<div style="color:var(--muted);padding:20px 0;">No matching tests found.</div>`;
+        return;
+      }
+      box.innerHTML = items.map((t) => `
+        <article class="feed-card">
+          <div class="feed-thumb ${t.thumb}">
+            <span style="font-size:0.78rem;font-weight:700;opacity:0.92;">${t.category}</span>
+            <span class="thumb-badge">${t.badge}</span>
+          </div>
+          <div class="feed-body">
+            <div class="feed-title">${t.title}</div>
+            <p class="feed-desc">${t.desc}</p>
+            <div class="feed-actions">
+              <button class="btn btn-emerald btn-sm" data-hlaunch="${t.id}">Launch CBT</button>
+            </div>
+          </div>
+        </article>`).join('');
+      box.querySelectorAll('[data-hlaunch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = HOME_FEED_TESTS.find((x) => x.id === btn.dataset.hlaunch);
+          const qs = t.subject === 'All' ? SAMPLE_QS : SAMPLE_QS.filter((q) => q.subject === t.subject);
+          startCbt(t.title, qs, t.mins);
+        });
+      });
+    }
+
+    const hfEl = document.getElementById('homeFeedFilters');
+    if (hfEl) {
+      hfEl.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        hfEl.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        homeFeedCat = chip.dataset.hfilter;
+        renderHomeFeed();
+      });
+    }
+    document.getElementById('globalSearch').addEventListener('input', () => renderHomeFeed());
+    renderHomeShorts(); renderHomeFeed();
+
+    renderFeed(); renderModules(); updCalc(); updateSavedCount();
+    if (location.hash && location.hash.length > 1) switchView(location.hash.slice(1), false);
+  })();
+  </script>
+</body>
+</html>
